@@ -80,6 +80,20 @@ lcd:
   sta PORTA
   ; END toggle enable
 
+  ; Write the letter i
+  lda #"i"
+  sta PORTB
+
+  ; Start toggle enable
+  lda #RS
+  sta PORTA
+
+  lda #(RS | E)
+  sta PORTA
+
+  lda #RS
+  sta PORTA
+  ; END toggle enable
 
 loop:
   jmp loop
