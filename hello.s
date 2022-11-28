@@ -17,86 +17,64 @@ reset:
   sta DDRA
 
 lcd:
-  ; Set 8-bit mode; 2-line display; 5x8 font
-  lda #%00111000
-  sta PORTB
+  ; Initialize LCD display
+  lda #%00111000       ; Set 8-bit mode; 2-line display; 5x8 font
+  jsr lcd_instruction
+  lda #%00001110       ; Set display on; Cursor on; Blink off
+  jsr lcd_instruction
+  lda #%00000110       ; Set entry mode
+  jsr lcd_instruction
 
-  ; Start toggle enable
-  lda #0
-  sta PORTA
-
-  lda #E
-  sta PORTA
-
-  lda #0
-  sta PORTA
-  ; END toggle enable
-
-
-  ; Set display on; Cursor on; Blink off
-  lda #%00001110
-  sta PORTB
-
-  ; Start toggle enable
-  lda #0
-  sta PORTA
-
-  lda #E
-  sta PORTA
-
-  lda #0
-  sta PORTA
-  ; END toggle enable
-
-
-  ; Set entry mode
-  lda #%00000110
-  sta PORTB
-
-  ; Start toggle enable
-  lda #0
-  sta PORTA
-
-  lda #E
-  sta PORTA
-
-  lda #0
-  sta PORTA
-  ; END toggle enable
-
-
-  ; Write the letter H
+  ; Print "Hello, world!"
   lda #"H"
-  sta PORTB
-
-  ; Start toggle enable
-  lda #RS
-  sta PORTA
-
-  lda #(RS | E)
-  sta PORTA
-
-  lda #RS
-  sta PORTA
-  ; END toggle enable
-
-  ; Write the letter i
-  lda #"i"
-  sta PORTB
-
-  ; Start toggle enable
-  lda #RS
-  sta PORTA
-
-  lda #(RS | E)
-  sta PORTA
-
-  lda #RS
-  sta PORTA
-  ; END toggle enable
+  jsr print_char
+  lda #"e"
+  jsr print_char
+  lda #"l"
+  jsr print_char
+  lda #"l"
+  jsr print_char
+  lda #"o"
+  jsr print_char
+  lda #","
+  jsr print_char
+  lda #" "
+  jsr print_char
+  lda #"w"
+  jsr print_char
+  lda #"o"
+  jsr print_char
+  lda #"r"
+  jsr print_char
+  lda #"l"
+  jsr print_char
+  lda #"d"
+  jsr print_char
+  lda #"!"
+  jsr print_char
 
 loop:
   jmp loop
+
+lcd_instruction:
+  sta PORTB
+  lda #0
+  sta PORTA
+  lda #E
+  sta PORTA
+  lda #0
+  sta PORTA
+  rts
+
+print_char:
+  sta PORTB
+  lda #RS
+  sta PORTA
+  lda #(RS | E)
+  sta PORTA
+  lda #RS
+  sta PORTA
+  rts
 
   .org $fffc
   .word reset
