@@ -10,6 +10,10 @@ RS = %00100000
   .org $8000
 
 reset:
+  ; Initialize Stack Pointer to FF
+  ldx #$ff
+  txs
+
   lda #%11111111  ; Set all pins on port B to output
   sta DDRB
 
