@@ -28,39 +28,44 @@ lcd:
   jsr lcd_instruction
   lda #%00000110       ; Set entry mode
   jsr lcd_instruction
+  lda #%00000001       ; Clear display
+  jsr lcd_instruction
 
-  ; Print "Hello, world!"
-  lda #"H"
-  jsr print_char
-  lda #"e"
-  jsr print_char
-  lda #"l"
-  jsr print_char
-  lda #"l"
-  jsr print_char
-  lda #"o"
-  jsr print_char
-  lda #","
-  jsr print_char
-  lda #" "
-  jsr print_char
-  lda #"w"
-  jsr print_char
-  lda #"o"
-  jsr print_char
-  lda #"r"
-  jsr print_char
-  lda #"l"
-  jsr print_char
-  lda #"d"
-  jsr print_char
-  lda #"!"
-  jsr print_char
+	ldx #0
+print_message:
+	lda message,x
+	beq loop
+	jsr print_char
+	inx
+	jmp print_message
 
 loop:
   jmp loop
 
+message: .asciiz "Hey, world!"
+
+lcd_wait:
+	pha
+	lda #%00000000   ; Set all pins on PortB as input
+	sta DDRB
+lcdbusy:
+	lda #RW
+	sta PORTA
+	lda #(RW | E)
+	sta PORTA
+	lda PORTB
+	and #%10000000
+	bne lcdbusy
+
+	lda #RW          ; Cleanup enable bit
+	sta PORTA
+	lda #%11111111   ; Set all pins on PortB as output
+	sta DDRB
+	pla
+	rts
+
 lcd_instruction:
+  jsr lcd_wait
   sta PORTB
   lda #0
   sta PORTA
@@ -71,6 +76,7 @@ lcd_instruction:
   rts
 
 print_char:
+  jsr lcd_wait
   sta PORTB
   lda #RS
   sta PORTA
