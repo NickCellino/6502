@@ -49,7 +49,8 @@ init_uart:
 	lda #$0b
 	sta ACIA_CMD ; no parity, no echo, no interrupts
 
-;	jsr send_message
+send_the_message:
+	jsr send_message
 
 rx_wait:
 	lda ACIA_STATUS
@@ -87,7 +88,7 @@ tx_wait:
 
 tx_delay:
 	phx
-	ldx #200
+	ldx #100
 tx_delay_1:
 	dex 
 	bne tx_delay_1
