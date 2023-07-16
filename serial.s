@@ -49,6 +49,8 @@ init_uart:
 	lda #$0b
 	sta ACIA_CMD ; no parity, no echo, no interrupts
 
+;	jsr send_message
+
 rx_wait:
 	lda ACIA_STATUS
 	and #$08 ; check if receive data register full
@@ -56,12 +58,47 @@ rx_wait:
 
 	lda ACIA_DATA
 	jsr print_char
+	jsr send_char
 	jmp rx_wait
+
+send_message:
+	pha
+	ldx #0
+send_message_1:
+	lda uart_message,x
+	beq send_message_done
+	jsr send_char
+	inx
+	jmp send_message_1
+send_message_done:
+	pla
+	rts
+
+send_char:
+	pha
+	sta ACIA_DATA
+tx_wait:
+	lda ACIA_STATUS
+	and #$10
+	beq tx_wait
+	jsr tx_delay
+	pla
+	rts
+
+tx_delay:
+	phx
+	ldx #200
+tx_delay_1:
+	dex 
+	bne tx_delay_1
+	plx
+	rts
 
 loop:
   jmp loop
 
 message: .asciiz "sup"
+uart_message: .asciiz "hi, hello there"
 
 lcd_wait:
 	pha
@@ -95,6 +132,7 @@ lcd_instruction:
   rts
 
 print_char:
+	pha
   jsr lcd_wait
   sta PORTB
   lda #RS
@@ -103,6 +141,7 @@ print_char:
   sta PORTA
   lda #RS
   sta PORTA
+	pla
   rts
 
   .org $fffc

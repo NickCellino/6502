@@ -32,6 +32,7 @@ lcd:
   jsr lcd_instruction
 
 	ldx #0
+
 print_message:
 	lda message,x
 	beq loop
