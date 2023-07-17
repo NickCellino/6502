@@ -1,5 +1,5 @@
   .org $8000
-  .org $ff00
+  .org $fef9
 
 XAML  = $24                            ; Last "opened" location Low
 XAMH  = $25                            ; Last "opened" location High
@@ -180,10 +180,16 @@ PRHEX:
 
 ECHO:
                 PHA                    ; Save A.
+								PHX										 ; Save X
                 STA     ACIA_DATA      ; Output character.
+								LDX     #$03
+TXDELAY:
                 LDA     #$FF           ; Initialize delay loop.
-TXDELAY:        DEC                    ; Decrement A.
-                BNE     TXDELAY        ; Until A gets to 0.
+TXDELAY_1:      DEC                    ; Decrement A.
+                BNE     TXDELAY_1      ; Until A gets to 0.
+								DEX
+								BNE  		TXDELAY
+								PLX										 ; Restore X
                 PLA                    ; Restore A.
                 RTS                    ; Return.
 
