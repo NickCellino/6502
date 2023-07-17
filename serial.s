@@ -43,7 +43,8 @@ init_uart:
 	lda #$00
 	sta ACIA_STATUS ; soft reset (value not important)
 
-	lda #$1f ; N-8-1, 19200
+;	lda #$1f ; N-8-1, 19200
+	lda #$16 ; N-8-1, 300
 	sta ACIA_CTRL
 
 	lda #$0b

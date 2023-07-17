@@ -10,3 +10,8 @@ serial:
 load_serial:
 	minipro -p AT28C256 -w serial.out
 
+wozmon:
+	vasm6502_oldstyle -c02 -dotdir -Fbin wozmon.s -o wozmon.out
+
+load_wozmon:
+	minipro -p AT28C256 -w wozmon.out
