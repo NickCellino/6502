@@ -5,6 +5,13 @@ stty -f /dev/cu.usbserial-A9B566FX cs8 -parenb -cstopb -crtscts
 screen /dev/cu.usbserial-A9B566FX 19200
 ```
 
+To use Wozmon:
+```
+FF00 <Enter> // Get the value at memory location FF00
+
+FF00.FFFF // Get values at this range of memory locations
+```
+
 Magic hexdump to turn Binary into Wozmon input
 ```
 hexdump -e '"1%03_ax: " 16/1 "%02X " "\n"' a.out | awk '{print toupper($0)}'
