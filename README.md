@@ -5,6 +5,13 @@ stty -f /dev/cu.usbserial-A9B566FX cs8 -parenb -cstopb -crtscts
 screen /dev/cu.usbserial-A9B566FX 19200
 ```
 
+Alternatively:
+```
+stty -f /dev/cu.usbserial-A9B566FX cs8 -parenb -cstopb -crtscts // unsure if this one is necessary
+source venv/bin/activate
+python -m serial.tools.miniterm /dev/cu.usbserial-A9B566FX 19200 --encoding ASCII --eol CR
+```
+
 To use Wozmon:
 ```
 FF00 <Enter> // Get the value at memory location FF00
