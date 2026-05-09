@@ -183,7 +183,7 @@ Register behavior used by this repo:
 
 `wozmon.s` configures `ACIA_CTRL=$1F`, which is 8-N-1 at 19200 baud for the WozMon setup. `serial.s` currently has `$16` selected for 300 baud and a commented `$1f` for 19200 baud.
 
-There is a known W65C51 transmit-status issue in some chips: transmit-ready may be reported too early. Ben Eater's workaround is to add a software transmit delay after writing a byte. This repo does that in both `serial.s` and `wozmon.s`.
+There is a known W65C51 transmit-status issue in some chips: transmit-ready may be reported too early. Ben Eater's workaround is to add a software transmit delay after writing a byte. This repo does that in both `serial.s` and `wozmon.s`. Use the same workaround in RAM-loaded test programs that transmit several characters in a row.
 
 For an emulator, a practical ACIA model is:
 
@@ -225,6 +225,8 @@ FF00.FFFF    examine a range
 0300: A9 00  store bytes starting at $0300
 0300R         run code at $0300
 ```
+
+For automated loading, pace WozMon input conservatively. On the physical machine validated here, 50 ms between characters and 1 second between store lines avoided dropped characters. After running a RAM program with `R`, reset the 6502 to get back to WozMon unless that program deliberately returns to the monitor.
 
 The `README.md` hexdump pipeline formats a binary into WozMon input:
 
