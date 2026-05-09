@@ -1,6 +1,6 @@
 # 6502 Breadboard Computer
 
-Programs, notes, and validation experiments for a Ben Eater-style W65C02 breadboard computer with EEPROM, SRAM, W65C22 VIA LCD output, and W65C51/6551 serial I/O.
+Programs, notes, and validation experiments for a [Ben Eater-style](https://eater.net/6502) W65C02 breadboard computer with EEPROM, SRAM, W65C22 VIA LCD output, and W65C51/6551 serial I/O.
 
 Start here:
 
