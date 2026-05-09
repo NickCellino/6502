@@ -1,0 +1,869 @@
+what seems like every programming
+tutorial starts out having you write a
+simple program that just prints out
+hello world and it's usually a pretty
+simple starting point because the
+programming language in this case python
+and everything it's built on top of does
+a lot of the work but what if we don't
+have any of that what if we just start
+with a microprocessor
+and how do we get from this to printing
+hello world on a screen of some sort
+well this is a 6502 microprocessor and
+it's a real classic you can see from the
+date code that this one was manufactured
+in the third week of 1989 but the design
+for this has been around since 1975 and
+versions of this chip found their way
+into many personal computers and game
+consoles in the 80s but believe it or
+not even though the original design is
+44 years old a version of the 6502 is
+still being manufactured today and in
+fact for reasons i'll get into later i'm
+going to use this modern version and so
+here it is and here's the data sheet for
+it and you can see the data sheet is
+only about 30 pages long
+but let's start taking a look at the pin
+out for this and start hooking up some
+of these pins to see what we can get it
+to do you can see there's a description
+here as well for what each of the pins
+are and if we flip back a couple pages
+you can see a more detailed description
+of each of the pins
+and exactly what the function is
+but let's start with the power pin so
+vdd is positive power vss is the ground
+so i'll put the microprocessor on a
+breadboard here
+and vdd is pin 8 and that's our positive
+power supply so i'll connect that to the
+positive power rail of our breadboard
+and then vss is pin 21 so that's ground
+so i'll connect that to the ground rail
+on the breadboard so at this point if we
+connected five volts here to our
+breadboard it would power up the
+microprocessor but it's not going to do
+very much because we need to connect
+some of these other pins and if we look
+at these pins you know some are going to
+be inputs and some are going to be
+outputs and the outputs i'm not going to
+worry about too much just yet so for
+example a pin 1 here is vector pull and
+we can see here that it's an output and
+it indicates you know some particular
+condition but if we don't care about
+what it's outputting then we don't need
+to connect it to anything to get the
+processor to work
+but that's not the case for pin two pin
+two is the ready pin and that's you can
+see that's an input and so it is gonna
+matter to the processor what we hook
+this to and in fact the ready signal
+indicates whether the processor is going
+to run or or or halt
+and so if we want it to run we need to
+hook pin 2 to 5 volts
+and so now i'm basically going to do the
+same thing for the rest of these pins
+you know any pins that are inputs i want
+to hook to something reasonable that
+will get the microprocessor to run
+and so i'll just go pin by pin so
+pin three here phi one oh that's an
+output so i'm not gonna worry about that
+pin four is the irqb that's interrupt
+request and that's an input and bringing
+it low will trigger an interrupt so i'll
+just tie it high for now so that we're
+not triggering an interrupt
+pin 5 mlb that's a memory lock that's
+another output so i'll leave that alone
+nmib that's the non-maskable interrupt
+so just like the regular interrupt
+request here uh bringing it low triggers
+the non-maskable interrupt so i'll tie
+that high as well so that we're not
+triggering that sync is another output
+so won't connect that to anything yet
+vdd of course we already have that
+connected that's our positive power
+supply and then we have this a0 all the
+way around through a15 and these are the
+the 16 address lines and so they're
+actually all outputs so i'll leave them
+unconnected for now as well
+in the next we have these these eight
+pins here d0 through d7 that's the the
+data bus and these can actually be
+inputs or outputs and in fact the next
+pin here this rwb pin 34 that's an
+output signal that tells us whether the
+processor is using the data pins for
+input or for output and so this read
+write signal on pin 434 if that's high
+then that means the data bus pins are
+inputs and if that's low then it means
+the data bus pins are outputs so for now
+i'm going to leave these unconnected but
+we will need to come back here and
+connect something to these
+so moving on nc is no connect so that
+means we actually shouldn't connect
+anything to that so that's easy
+pin 36 be that's bus enable and that's
+another input so the bus enable signal
+needs to be high in order for the
+processor to put anything out on either
+the address bus or the data bus so
+basically we want that to be high all
+the time so i'll connect pin 36 to 5
+volts so it's high and then we get to
+pin 37 is phi 2 and that's the clock
+input and you know like all computers we
+need a system clock in order to provide
+timing for the microprocessor
+and you know the original 6502 used a 1
+megahertz clock but this modern version
+that i'm using is a bit more flexible so
+we can actually run it up to 17
+megahertz
+you know an easy way to provide a clock
+input is to use one of these crystal
+oscillator modules you know this one for
+example is 10 megahertz and so if we
+just connected ground and 5 volts here
+it would output a 10 megahertz clock
+that we could then just connect directly
+to pin 37 up here but in this video i
+actually want to run the clock much
+slower so we can really see what's going
+on so i'm not going to use this instead
+i'm going to use this clock module that
+i built in some previous videos for for
+my other breadboard cpu project and if i
+power this up you can see it gives us a
+clock pulse that we can actually adjust
+so i can slow it down
+or speed it up and and we can also halt
+it
+and then single step it so we can get
+nice single clean clock pulses that way
+and if you want to know more about how
+this works you know i've got several
+videos that walk through it all and
+explain how the the 555 timer that we're
+using works in a stable monostable and
+by stable modes so you know check that
+out there if you're if you're interested
+but in any event i'll connect this clock
+here to pin 37 which is our clock input
+over here
+and let that clock run
+and this is where it's actually really
+important that i'm using the modern
+static version of the 6502 because the
+data sheet here says that phi 2 can be
+held in either the high or low state and
+it'll preserve the contents of internal
+registers
+and that's actually not the case with
+the original 6502
+if the clock for this stopped or got too
+slow it just it wouldn't work you'd lose
+the contents of the internal registers
+but but here because we're using this
+this modern the
+w65c02 which is a fully static design we
+can stop the clock and we can single
+step it which is which is really nice
+and so that's the clock pin 37 and so
+just for the last couple pins pin 38 is
+a set overflow and that that's an input
+but the data sheet basically says it's
+not recommended to do anything with it
+other than just tie it high so so that's
+what i'll do
+and then pin 39 phi 2 oh that's an
+output so we won't do anything with that
+and then pin 40 is the reset signal
+which normally needs to be tied high
+when the processor is running but we'll
+want to be able to bring it low to reset
+the processor so what i'll do is i'll
+tie it high through a 1k resistor
+so now it's tied to 5 volts through that
+1k resistor but then what i'll do is
+i'll add a button here
+and then i'll connect the other side of
+the button to ground that way when we
+push the button that will short this pin
+to ground and and and trigger a reset
+otherwise if we're not pushing the
+button it won't be shorter to ground and
+it'll be tied to 5 volts through that
+resistor
+and so that ought to take care of pretty
+much everything we need to set up just
+to get the processor to do something
+and so i've connected power across here
+so if we just plug in 5 volts over here
+then that should power up everything
+and of course we've got the clock
+running so if we hit the reset button
+here
+that should reset the microprocessor and
+now the processor is is maybe doing
+something um but but what is it doing
+how can we figure out what's going on
+here
+well you know of course we still have a
+bunch of output pins here that we
+haven't hooked anything yet so we could
+hook up some of those output pins um you
+know to drive some leds and see if
+they're doing anything so let's give
+that a try i'll add a couple leds here
+that we can use to look at some of the
+outputs from the microprocessor and then
+i'll connect a few of the address lines
+to them and so i'm just connecting up
+the first five address lines a0 through
+a4
+and then i'll connect the other side of
+the leds to ground through 220 ohm
+resistors and okay so something's going
+on here uh you know the processor's
+doing something
+but you know i'm not really entirely
+sure what
+so how can we get a better picture of
+what's going on here
+you know well we could certainly add a
+bunch more leds to look at the rest of
+the address lines and maybe look at some
+of the data lines and maybe some of
+these other output signals but you know
+that's that's a lot of leds and it's
+going to be really hard to keep track of
+everything going on you know especially
+if we're trying to sort of figure out
+kind of a pattern over over a period of
+time but there are tools we can use to
+make analyzing a digital circuit like
+this easier and so for example we could
+use a logic analyzer which has a whole
+bunch of inputs
+and you know the one i've got has 16
+inputs here and we can hook each of
+these inputs up to a separate signal
+and use the logic analyzer to capture
+what's going on over a period of time so
+we can analyze it and then if we capture
+while the circuit is running what we get
+is a display like this that tracks each
+of the signals so here we can see all of
+our address lines and you know maybe try
+to figure out from this you know what's
+going on
+and so logic analyzer is great
+especially for a high speed circuit with
+a lot going on but for something lower
+speed like this that we can actually run
+and we in fact want to run pretty slow
+and i think a logic analyzer is overkill
+you know i think a much better and
+definitely less expensive tool is
+actually just an arduino because if we
+want to monitor what these address lines
+are doing we can just hook them up to
+inputs on the arduino and have the
+arduino just read whatever's on each of
+these pins
+and you know especially something like
+this arduino mega it's got you know
+something like 50 digital inputs so way
+more than the 16 inputs that we have on
+on even on a nice logic analyzer like
+this the drawback of course is you know
+the arduino is much slower you know we
+can read millions of samples per second
+with a logic analyzer but that's fine
+you know if we're running our clock slow
+enough that's that's not going to be a
+big deal
+so if i get the logic analyzer out of
+the way and also get these leds out of
+here
+then what i can do is hook those 16
+address lines up to 16 of the digital i
+o pins on this arduino you know so just
+like the logic analyzer the arduino can
+then keep track of you know what each
+address line is doing
+so i'll connect this ribbon cable with
+16 connectors over to 16 of the digital
+inputs on the arduino
+and then the other end i'll connect to
+the 16 address lines
+then i also need to connect the ground
+of course and so once i've got the 16
+address lines then connected into 16
+digital i o pins of the arduino then
+we'll need to program the arduino to
+read each of those address lines and
+show us what it's doing okay so i'll
+start by listing out the 16 pin numbers
+that i used and i guess i could use any
+of the digital i o pins on the arduino
+but these are the 16 pins that i used
+for the address starting with a15 which
+is on pin 22 and going to a0 which is on
+pin 52 at the bottom then in the setup
+function i'll loop through all 16 pins
+and set the pin mode for each to input
+and so what that does is just sets all
+16 of these pin numbers here it just it
+just goes through all 16 of them and
+sets them to input and then in the loop
+function here i want to i want to go
+through each of those same pins again
+and here i want to actually read each
+bit
+i think digital read returns a boolean
+so if i want a 1 or a 0 here and i can
+say if it's true i want a one otherwise
+i want a zero
+and then what i can do is i can assign
+this to an integer and then after we
+have that zero or one we can we can
+print that to the serial monitor
+then after we've printed all 16 bits
+here
+then we'll print a new line so this
+ought to read all 16 bits
+from from pin 22 which is which is
+address 15 all the way down to address 0
+and print each bit in order
+and then print a new line it'll just
+keep doing that and of course in our
+setup we need to initialize the serial
+port up here so we'll initialize the
+serial port to 57 600 which is just the
+standard speed okay so this ought to
+continually read those 16 bits and print
+them on the serial monitor so let's give
+it a try i'll connect the arduino up and
+then compile and upload the sketch
+there we go
+now if i open up the serial monitor
+hey we're seeing uh
+we're seeing some numbers
+and so it looks like we're getting well
+we're getting something um but how do we
+make sense of this you know it looks
+like it's just kind of spewing a bunch
+of ones and zeros that are changing you
+know maybe on every clock pulse or maybe
+it's every other clock pulse it's
+actually kind of hard to tell
+um in fact actually that's a good
+question you know it'd be really helpful
+if we can correlate what we're seeing
+here uh from the arduino with the actual
+clock pulses
+you know fortunately we've got lots more
+i o pins here on the arduino so let's
+look that clock pin up as well so i'll
+connect the clock to pin 2 here on the
+arduino
+and i'll close the serial monitor here
+then i'll define clock to be pin 2
+and then in the setup function here i'll
+set the pin mode for clock to input
+and then rather than reading the clock
+pin and displaying it like we're doing
+with the address lines here what what
+i'm going to do is i'm going to have the
+clock pin trigger and interrupt
+so in the setup here what i'll do is
+i'll attach an interrupt
+to the the interrupt for the clock pin
+and actually only some of the pins on
+the arduino support interrupts but but
+pin two is one of them so we should be
+okay here and then what we'll do is
+we'll have the interrupt call a function
+called on clock and we'll do that on the
+rising edge of the clock signal when it
+transitions from low to high then what i
+can do is i can create that on clock
+function here
+and then if i move all this stuff from
+the the loop function
+into the on clock function
+instead of just constantly looping and
+printing out the address pins it'll just
+read and print out the values of the
+address pins once per clock pulse and so
+my you know arduino loop function
+actually doesn't do anything we the only
+time we do anything is when we get a
+clock pulse and then we just print the
+address once so let's give this a try
+we'll go ahead and upload that
+and i'll bring up the serial monitor
+and now we're getting just one line per
+clock pulse
+so now if i stop the clock you can see
+it stops and then i can actually single
+step it
+so that's great but you know the actual
+data we're getting still doesn't make a
+whole lot of sense at least not to me so
+let's uh let's try looking at a few more
+pins you know so we're looking at the
+address lines here but you know we could
+also look at the data bus right there's
+another eight bits here that that
+represents the the data bus
+so let me hook those pins up to the
+arduino as well okay so now what i've
+got is i've got the odd pins here from
+39 to 53 are now monitoring the the data
+bus
+going from d7 down to d0
+all right so now that i've got the the
+eight data pins hooked up we'll go back
+to the arduino and i want to kind of do
+the same thing so first i'll list out
+all of the pin numbers for the data bus
+okay so it's going to be 39 through 53
+just the odd numbers so those are my
+data pins and then i'm going to
+initialize them the same way so i'm just
+going to loop through
+all the data pins of course instead of
+16 there's eight of them
+and they aren't the address pins they're
+the data pins so this will loop through
+and set the pin mode for each of the
+eight data pins to input
+then in the on clock function down here
+i'm going to kind of do the same thing
+so i'm just going to copy this loop that
+pit prints the 16 address lines
+and we'll duplicate that
+and we want to print the eight data
+lines
+so there we go and then between these
+two
+we'll just print a few spaces the other
+thing i can do here to make it easier to
+sort of interpret what's going on is
+instead of just printing out the binary
+ones and zeros like we are
+we can print the values in decimal or
+actually in hexadecimal
+so to do that what we need to do is
+compute the value that we're reading so
+what i'll do is as at the beginning of
+here where we read each address i'll
+start with the address equal to zero
+then each time we read a bit i'll shift
+whatever address is over one bit
+and then add the bit that we just read
+so now after we read all 16 bits this
+address variable will have the address
+value in it as a number and actually our
+address isn't ever going to be negative
+so let me make this unsigned
+so there we go so when we get to the end
+of this loop our address will equal
+whatever the the address actually is
+and then i can do the same thing for the
+data
+start with data equal to zero each time
+and then each time we read a bit we'll
+shift the data left one bit and add the
+new bit so by the time we've read all
+eight bits the first bit will have been
+shifted to the left seven times so now
+that we've got the address and data as
+integers we can just print them out so
+i'll use s printf so i can format them
+to a string and i'll call that string
+output and i'll print the address as a
+four digit hex number and the data is a
+two digit hex number so
+address and
+data
+then i want to actually print out the
+formatted output
+and of course i actually need to define
+output up here
+so just make that a character string 15
+should be long enough
+okay and then one last thing i want to
+add here is remember that the eight bits
+that we're looking at the eight data
+bits can either be inputs or outputs and
+that's actually what the next pin here
+indicates this read write pin so that's
+this
+pin here indicates whether the data bus
+is is either inputting or outputting
+from the processor so if this read write
+pin is high then it means the processor
+is reading from the data bus and if this
+is low then it means it's writing to the
+data bus
+so be good to keep our eye on on this
+read write signal as well so what i'm
+going to do is i'm going to hook that up
+to pin three over here
+then in the code i'll define read write
+as pin three then in the setup function
+we'll set the pin mode for the read
+write pin to input so the arduino can
+read and tell us what that pin is doing
+then when i print everything to the
+output here what i want to do is is also
+print out what that read write pin is
+doing so what i'll do is add a character
+to our output string to indicate if the
+processor is reading or writing to the
+data bus and then the actual character
+will be based on what the arduino reads
+from that read write pin
+and this digital read returns true or
+false but we can say that if it's true
+print and r since that means the
+processor is reading from the data bus
+otherwise if it's false print a w since
+that means it's writing to the data bus
+okay now let's run this and see what
+happens
+and it looks like i missed a comma here
+let's run this and see what happens
+there we go looks like that's working
+better
+we'll bring back our serial monitor
+and i guess we need to start our clock
+and there we go now it's doing something
+okay so it looks like it's doing
+something but you know it's not really
+clear to me what it's doing exactly you
+can see the address is sort of jumping
+around
+the data is jumping around to different
+values sometimes it's reading sometimes
+it's writing
+but you know honestly i'm not really
+sure what's going on here
+but one thing that is kind of
+interesting is as you can see at least
+sometimes it is trying to read from the
+data bus
+you know so each time we see this this
+read here you know it's essentially
+treating those eight data pins as inputs
+right so it's actually treating these
+pins here as inputs and you know there's
+really nothing connected to them other
+than the arduino and the arduino is just
+monitoring them so there's nothing
+connected to these eight pins that's
+driving them so whenever the processor
+tries to read data from those pins it's
+really just going to get garbage you
+know so if the processor is just kind of
+reading garbage whenever it reads from
+those data pins you know i guess i would
+sort of expect it to behave kind of
+randomly but one thing we could try is
+we could actually try connecting those
+data pins to some kind of predictable
+signal so that the processor isn't just
+reading garbage
+you know let's uh let's actually try
+that so what i'll do is i'll tie each
+data bit here either to ground or to 5
+volts
+and actually what i'm doing is i'm tying
+each to either ground or 5 volts through
+a 1k resistor you know that way when the
+processor is reading from the data bus
+then it'll see whatever voltage is on
+the other side of that resistor either
+five volts or or ground or so interpret
+as either a one or a zero
+but if the uh processor outputs
+something then it'll be able to drive
+the output either to zero or five volts
+and then you know worst case there'll be
+like a five volt difference across that
+resistor which is no big deal
+so in other words these resistors that
+i'm putting that i'm adding here are
+just kind of setting a default value but
+you know if the processor outputs
+something different then you know no big
+deal
+and so now hook these resistors to
+either ground or five volts in a
+particular way
+so that the data that the processor is
+going to read is going to be
+one one one zero one zero one zero
+and you know i picked that particular
+pattern for a reason as you'll see in a
+minute um but anyway let's uh let's take
+a look at what it's doing
+yeah so right away you'll notice it's
+behaving a lot more predictably so you
+know a couple things you'll notice one
+it's it's always reading or it seems to
+be always reading and of course what
+it's reading is ea in hex which is the
+the one one one zero one zero one zero
+that's the value that i hard coded with
+those resistors so it's reading the
+value that i set there
+but it's but it's always just reading
+that's all it's doing it's not reading
+and writing
+and the address is behaving much more
+sanely i guess you can see the address
+is just counting right you know so it's
+you know fffe f 80 81 82 83 so it's just
+counting up in hexadecimal obviously but
+it's just counting
+so something about providing the that
+hard-coded input is helping it behave
+much more predictably so let's uh let's
+take a closer look at what's going on
+here
+so remember i've got this reset button
+here and when i when i press it you'll
+you'll see something happens here the
+addresses kind of jump around a little
+bit
+and then it kind of settles down into
+that same pattern that we saw before
+where it's just counting here in in
+hexadecimal
+and so this is kind of interesting that
+it seems to have this sort of behavior
+where it's counting but then if i hit
+reset you'll see it kind of goes through
+some other interesting little behavior
+and then it just settles right back down
+into that you know sort of hexadecimal
+or binary whatever counting behavior
+that it was doing before
+so reset is doing something
+and so now if we look at the data sheet
+there's actually a description of what
+the reset signal does and it says it'll
+initialize the microprocessor and start
+program execution okay
+and it says when a positive edge is
+detected there'll be a reset sequence
+lasting seven clock cycles so let's take
+a look at that
+i'll hold reset here
+and then stop the clock
+and then what i'll do is clear the
+monitor output here
+and so the reset sequence is seven clock
+cycles so let's do that let's pulse the
+clock seven times one two three four
+five six seven
+and so that's what we get uh so that's
+that's apparently the reset sequence um
+it's not really clear what it's doing
+but i guess it's it's going through its
+reset sequence whatever that might be so
+let's look back at the data sheet right
+so it says there's a reset sequence
+lasting seven clock cycles then it says
+the program counter is loaded with the
+reset vector from locations fffc the low
+byte and ffd the high byte
+and it says that's the start location
+for program control
+so let's keep going here so we got we
+got the first seven steps here and
+that's sort of the reset sequence not
+really sure what exactly it's doing
+there but presumably it's resetting
+itself so let's advance the clock one
+more time
+and now what we see is it's reading at
+address ffc so it's setting the address
+to fffc and it's reading and so that's
+interesting because we just saw ffc as
+as being something that the reset would
+do so it would read from fffc and then
+it would read from fffd and it said that
+would be the start location for program
+control so let's see what it does next
+so next it's going to read
+from fffd and so it's doing these two
+reads right ffc and fffd and it's
+reading from the data bus and each time
+it reads from the data bus it gets ea
+right because that's just what i've you
+know hardwired in there with those
+resistors
+and so the data sheet says that the
+program counter is loaded with that
+so so inside the processor there's a
+program counter register and now it's
+loaded with a low byte of ea because
+that's what it reads because that's what
+it always reads and a high byte of ea so
+in other words the program counter is
+eaea
+and then it says this is the start
+location for program control okay so the
+start location for program control in
+our case is eaea
+so we've gone through this seven clock
+cycle reset sequence
+we've read the reset vector from from
+these two locations f of fffc and f5d
+and and so on the next clock pulse it's
+actually going to start running the
+program
+so let's see what happens
+so if i advance the clock once
+look at that now the address is eaea
+and that actually makes sense because
+the processor is just starting to
+execute a program and you know during
+that reset sequence we saw that ea a was
+going to be the start location for
+program control so now the processor is
+actually
+trying to run a program and so it goes
+to address eaea you know it sets its
+address pins to that address and it
+reads from the data bus and so what it's
+doing is it's saying okay this is the
+first address of a program so let me try
+to read an instruction at that address
+so it sets the address and it reads and
+so in this case when it reads it gets ea
+again and so now it's going to try to
+interpret ea as an instruction and
+actually try to execute it so of course
+that raises an interesting question
+which is how is the processor going to
+interpret ea as an instruction
+well if we look in the data sheet we can
+find this opcode matrix
+and we can see if the most significant
+digit is an e
+and then the other digit is an a
+we come over here and we find out that
+the opcode for ea is no op
+and that's the that's the instruction
+for no operation so so ea is the op code
+for for no op for no operation so
+basically the processor is going to do
+nothing
+and so if we pulse the clock again we
+can see after presumably doing nothing
+the address increments and it reads the
+next instruction in our in our program i
+guess if you want to call it that which
+of course is another no op
+and if we just keep
+keep pulsing that clock this is going to
+go on forever
+and it's just going to keep reading no
+op instructions advancing to the next
+address reading a no op and so on
+well the one thing you might notice here
+is that actually it looks like i have to
+pulse the clock twice for it to advance
+to the next address so it almost seems
+like the no op instruction is taking two
+clock cycles to execute
+and in fact that's right if we come back
+to the the op code matrix table here you
+see that no op has this little i
+underneath there and that means that's
+the the addressing mode if we flip back
+a couple pages here you can see in the
+addressing mode table
+i is implied
+you can see for the chip we're using
+instructions that use that implied
+addressing mode uh take two clock cycles
+or two you know the instruction time is
+two clock cycles and so if i just let
+this run that's what we see you know we
+see it just reading that that ea see it
+reading that no op instruction
+and every two clock cycles it advances
+to the next address and reads another no
+op instruction and just keeps doing
+nothing forever and so hopefully you can
+see that the microprocessor here is
+initializing and it's trying to fetch
+and execute instructions and so you know
+right now we're not able to feed it
+instructions from anything other than
+literally hardwiring the no up
+instruction
+but in the next video i'll hook up a rom
+chip that we can program with some
+different instructions that the
+processor will be able to fetch using
+different addresses and you know see if
+we can use that to actually write some
+sort of hello world program
+now if you'd like to follow along with
+these videos and build your own simple
+computer with the 6502 microprocessor
+i've gathered all the parts that i'm
+going to be using into this series into
+a kit and so this is what i'm going to
+be building towards in these videos you
+know something with a simple display and
+some a couple buttons and then i'll you
+know walk through programming a you know
+game or something in assembly language
+you know there's obviously a lot more
+stuff in this kit than what i covered in
+the video you know i've got ram and rom
+chips and all kinds sorts of input and
+output stuff but i'll get to all that in
+future videos so for more information
+about getting one of these kits you know
+check out my website at eater.net 6502
+there's also some information there
+about a few other things that you'll
+need that i didn't include in the kit
+like an eeprom programmer which you'll
+definitely need in order to program the
+computer as well as a kit for the clock
+circuit that i used in this video and
+the arduino mega that i used in this
+video
+anyhow more information on all of this
+at eater.net 6502 or click the link
+that's somewhere on the screen
+and as always thanks to my patrons who
+make putting these types of bigger
+projects together possible
+you

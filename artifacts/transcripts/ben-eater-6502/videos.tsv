@@ -1,0 +1,26 @@
+01	LnzuMJLZRdU	hello_world_from_scratch_part_1	Hello world from scratch on a 6502 - Part 1
+02	yl8vPW5hydQ	how_cpus_read_machine_code_part_2	How do CPUs read machine code? - 6502 part 2
+03	oO8_2JJV0B4	assembly_language_vs_machine_code_part_3	Assembly language vs. machine code - 6502 part 3
+04	FY3zTUaykVo	connecting_an_lcd_part_4	Connecting an LCD to our computer - 6502 part 4
+05	xBjQVxVxOxc	stack_part_5	What is a stack and how does it work? - 6502 part 5
+06	i_wrxBdXTgM	ram_and_bus_timing_part_6	RAM and bus timing - 6502 part 6
+07	omI0MrTWiMU	subroutine_calls_now_with_ram_part_7	Subroutine calls, now with RAM - 6502 part 7
+08	fCbAafKLqC8	why_build_on_breadboards_part_8	Why build an entire computer on breadboards? - 6502 part 8
+09	ZYJIakkcLYw	assembly_language_loops_part_9	How assembly language loops work - 6502 part 9
+10	v3-a-zqKfgA	binary_to_decimal	Binary to decimal cannot be that hard, right?
+11	DlEa8kd7n3Q	hardware_interrupts	Hardware interrupts
+12	oOYA-jsWTmc	interrupt_handling	Interrupt handling
+13	7aXbh9VUB3U	ps2_keyboard_protocol	So how does a PS/2 keyboard interface work?
+14	w1SB9Ry8_Jg	keyboard_interface_hardware	Keyboard interface hardware
+15	dL0GO9SeBh0	keyboard_interface_software	Keyboard interface software
+16	MCi7dCBhVpQ	spi_serial_peripheral_interface	SPI: The serial peripheral interface
+17	lMwkXq5JqFw	hardware_timers	How do hardware timers work?
+18	AHYNxpqKqwo	rs232_protocol	The RS-232 protocol
+19	4alV5LzHLE4	voltage_multiplier	Let's build a voltage multiplier
+20	oLYLnb7kpLg	serial_interface	6502 serial interface
+21	zsERDRM1oy8	rs232_interface_with_6551_uart	RS232 interface with the 6551 UART
+22	CnA8nG3zYHw	fixing_65c51_uart_bug	Fixing a hardware bug in software (65C51 UART)
+23	HlLCtjJzHVI	running_apple_1_wozmon	Running Apple 1 software on a breadboard computer (Wozmon)
+24	7M8LvMtdcgY	adapting_wozmon	Adapting WozMon for the breadboard 6502
+25	0q6Ujn_zNH8	simple_bios	A simple BIOS for my breadboard computer
+26	XlbPnihCM0E	running_msbasic	Running MSBASIC on my breadboard 6502 computer

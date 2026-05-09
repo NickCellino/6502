@@ -3,3 +3,5 @@ rom.bin
 serial.out
 wozmon.out
 venv
+.opencode/skills/agent-browser
+agent-lock.json
